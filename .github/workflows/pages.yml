@@ -23,6 +23,12 @@ jobs:
         run: |
           cat gallery_builds.zip.part* > /tmp/gallery_builds.zip
           python3 -m zipfile -e /tmp/gallery_builds.zip _site
+          if grep -q 'href="games/CV08/' index.html; then
+            rm -rf _site/games/CV08_Forest _site/games/CV08_Tio
+            rm -f _site/images/CV08_Forest.png _site/images/CV08_Tio.png
+          fi
+          cat speedy_tio.zip.part* > /tmp/speedy_tio.zip
+          python3 -m zipfile -e /tmp/speedy_tio.zip _site
           cp index.html _site/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
